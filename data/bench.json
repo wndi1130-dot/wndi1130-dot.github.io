@@ -1,7 +1,7 @@
 {
   "pairs": [
     { "label": "AI가 문서에서 읽은 글자", "work": "token-diet", "before": 21116, "after": 95, "unit": "자", "note": "문서에서 사실 3개를 찾을 때" },
-    { "label": "긴 글 채점 한 번", "work": "mcp-a2a", "before": 65381.1, "after": 770.0, "unit": "µs", "note": "파이썬 구현과 Rust 구현" },
+    { "label": "긴 글 채점 한 번", "work": "mcp-a2a", "before": 99652.4, "after": 1135.1, "unit": "µs", "note": "파이썬 구현과 Rust 구현" },
     { "label": "파일 102개 보내기", "work": "pocket-compute", "before": 496, "after": 113, "unit": "ms", "note": "USB 연결, 첫 전송" },
     { "label": "공고 목록 받기", "work": "moa", "before": 8.2, "after": 1.98, "unit": "초", "note": "18곳을 차례로 받을 때와 함께 받을 때" },
     { "label": "한글 문서 화면 검수", "work": "hancom-qa", "before": 1683.1, "after": 544.6, "unit": "초", "note": "같은 문서 묶음, PC 한 대" },
