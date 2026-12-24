@@ -6,7 +6,7 @@
 <section class="sec sec--first">
   <header class="sec__head">
     <h1>개발일지</h1>
-    <p>AI 코딩 도구와 같이 고치면서 남긴 기록이에요. 뭐가 문제였고 어떻게 풀었는지, 숫자가 나빠진 것까지 적었어요. 「합치기 전」은 GitHub에 올려 두고 공개판에는 아직 넣지 않은 수정이에요.</p>
+    <p>AI 코딩 도구와 같이 고치면서 남긴 기록이에요. 뭐가 문제였고 어떻게 풀었는지, 숫자가 나빠진 것까지 적었어요.{% if log|selectattr("pending")|list %} 「합치기 전」은 GitHub에 올려 두고 공개판에는 아직 넣지 않은 수정이에요.{% endif %}</p>
   </header>
   <ol class="log">
     {%- for e in log %}
