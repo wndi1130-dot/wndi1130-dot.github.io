@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% from "dots.html" import dots %}
+{% block title %}{{ w.head or w.title }} · {{ site.name }}{% endblock %}
+{% block desc %}{{ w.one }}{% endblock %}
+{% block js %}work{% endblock %}
+{% block path %}work/{{ w.id }}/{% endblock %}
+{% block main %}
+<article class="sleeve">
+  <header class="sleeve__head">
+    {%- if w.scene %}
+    <div class="sleeve__scene">{{ dots(w, true, up) }}</div>
+    {%- else %}
+    <div class="sleeve__plate plate fin-{{ w.finish }}" data-tilt>
+      <div>
+        <span class="plate__mark">{{ emblem(w.emblem) }}</span>
+        {%- if w.grade %}<strong class="plate__grade">{{ w.grade }}</strong>{% endif %}
+        <span class="plate__host">{{ w.en }}</span>
+      </div>
+    </div>
+    {%- endif %}
+    <div class="sleeve__intro">
+      <p class="sleeve__kind">{% if w.scene %}<b>{{ w.grade }}</b> {% endif %}{{ w.contest or w.state }}{% if w.host %} <span>{{ w.host }}</span>{% endif %}</p>
+      <h1>{{ w.head or w.title }}</h1>
+      <p class="lead">{{ w.one }}</p>
+      {%- if w.links %}
+      <p class="sleeve__links">{% for l in w.links %}<a class="btn{% if loop.first %} btn--main{% endif %}" href="{{ l.url }}" rel="noopener">{{ l.label }}</a>{% endfor %}</p>
+      {%- endif %}
+    </div>
+  </header>
+
+  {%- if w.facts %}
+  <dl class="facts">
+    {%- for f in w.facts %}<div><dt>{{ f.k }}</dt><dd>{{ f.v }}</dd></div>{% endfor -%}
+  </dl>
+  {%- endif %}
+
+  {%- if w.video %}
+  <figure class="shot shot--video"><video src="{{ up }}img/{{ w.id }}/{{ w.video }}" muted loop playsinline controls preload="metadata"></video></figure>
+  {%- endif %}
+
+  <div class="sleeve__body">
+    <div class="sleeve__text">
+      {%- if w.problem %}<section><h2>문제</h2><p>{{ w.problem }}</p></section>{% endif %}
+      {%- if w.approach %}<section><h2>한 일</h2><p>{{ w.approach }}</p></section>{% endif %}
+      {%- if w.built %}<section><h2>만든 것</h2><ul>{% for b in w.built %}<li>{{ b }}</li>{% endfor %}</ul></section>{% endif %}
+      {%- if w.note %}<section><h2>덧붙임</h2><p>{{ w.note }}</p>{% if w.credits %}<p class="credits">{% for l in w.credits %}<a href="{{ l.url }}" rel="noopener">{{ l.label }}</a>{% endfor %}</p>{% endif %}</section>{% endif %}
+    </div>
+    <aside class="sleeve__side">
+      <dl>
+        {%- if w.head %}<dt>낸 제목</dt><dd>{{ w.title }}</dd>{% endif %}
+        {%- if w.grade %}<dt>결과</dt><dd>{{ w.grade }}{% if w.field %}<small>{{ w.field }}</small>{% endif %}</dd>{% endif %}
+        <dt>기간</dt><dd>{% if w.since %}{{ w.since }} ~ {% endif %}{{ w.date }}</dd>
+        <dt>상태</dt><dd>{{ w.state }}</dd>
+        {%- if w.tech %}<dt>도구</dt><dd class="tech">{% for t in w.tech %}<span>{{ t }}</span>{% endfor %}</dd>{% endif %}
+      </dl>
+    </aside>
+  </div>
+
+  {%- if w.images %}
+  <div class="shots">
+  {%- for s in w.images %}
+  <figure class="shot{% if s.set.w < s.set.h %} shot--tall{% endif %}">
+    <img src="{{ up }}img/{{ w.id }}/{{ s.set.lg }}" srcset="{{ up }}img/{{ w.id }}/{{ s.set.sm }} 840w, {{ up }}img/{{ w.id }}/{{ s.set.lg }} {{ s.set.w }}w" sizes="{% if s.set.w < s.set.h %}(max-width:760px) 46vw, 30vw{% else %}92vw{% endif %}" width="{{ s.set.w }}" height="{{ s.set.h }}" alt="{{ s.alt }}" loading="{{ 'eager' if loop.first else 'lazy' }}">
+    <figcaption>{{ s.alt }}</figcaption>
+  </figure>
+  {%- endfor %}
+  </div>
+  {%- endif %}
+
+  <nav class="pager" aria-label="다른 작업">
+    <a href="../{{ prev.id }}/" rel="prev"><small>이전 · {{ prev.date|dot }}</small><b>{{ prev.head or prev.title }}</b></a>
+    <a href="../{{ next.id }}/" rel="next"><small>다음 · {{ next.date|dot }}</small><b>{{ next.head or next.title }}</b></a>
+  </nav>
+</article>
+{% endblock %}

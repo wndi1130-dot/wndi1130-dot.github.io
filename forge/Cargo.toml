@@ -1,0 +1,25 @@
+[package]
+name = "forge"
+version = "0.1.0"
+edition = "2024"
+description = "귀제비 포트폴리오를 data/*.json에서 정적 HTML로 굽는다"
+license = "MIT"
+publish = false
+
+[dependencies]
+anyhow = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+minijinja = { version = "3", features = ["serde", "json"] }
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+unicode-normalization = "0.1"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"

@@ -1,0 +1,27 @@
+# {{ site.name }} ({{ site.team }})
+
+> {{ site.lead }}
+
+{% for p in site.about %}{{ p }}
+{% endfor %}
+자료 기준일: {{ site.updated }}. 대회 {{ entries.total }}곳에 나가 수상 {{ entries.award }}건. 깃허브 기여 {{ cal.total|n }}건, 연 PR {{ cal.pulls|n }}건({{ cal.from }}부터).
+
+## 수상
+{% for w in awards %}
+- [{{ w.head or w.title }}]({{ site.url }}work/{{ w.id }}/): {{ w.title }}. {{ w.contest }} {{ w.grade }}, {{ w.date }}. {{ w.one }}{% endfor %}
+
+## 본선·1차 통과
+{% for w in finals %}
+- [{{ w.title }}]({{ site.url }}work/{{ w.id }}/): {{ w.contest }} {{ w.grade }}. {{ w.one }}{% endfor %}
+
+## 작업
+{% for w in others %}
+- [{{ w.title }}]({{ site.url }}work/{{ w.id }}/): {{ w.one }} ({{ w.state }}){% endfor %}
+
+## 개발일지
+{% for e in log %}
+- [{{ e.title }}]({{ site.url }}log/#{{ e.id }}): {{ e.date }}, {{ e.tag }}{% endfor %}
+
+## 채널
+{% for l in site.links %}
+- [{{ l.label }}]({{ l.url }}){% endfor %}

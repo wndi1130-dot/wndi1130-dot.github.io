@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}없는 주소예요 · {{ site.name }}{% endblock %}
+{% block path %}404.html{% endblock %}
+{% block robots %}noindex{% endblock %}
+{% block main %}
+<section class="sec">
+  <header class="sec__head"><h2>없는 주소예요</h2></header>
+  <p class="lead">주소가 바뀌었거나 잘못 적힌 것 같아요. 첫 화면에서 다시 찾아 주세요.</p>
+  <p class="sleeve__links"><a class="btn" href="{{ up }}">첫 화면으로</a></p>
+</section>
+{% endblock %}

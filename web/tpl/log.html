@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}개발일지 {{ log|length }}편 · {{ site.name }}{% endblock %}
+{% block desc %}고친 이유와 그때 알게 된 것을 적은 개발일지예요. {{ log[0].title }}, {{ log[1].title }} 등 {{ log|length }}편.{% endblock %}
+{% block path %}log/{% endblock %}
+{% block main %}
+<section class="sec sec--first">
+  <header class="sec__head">
+    <h1>개발일지</h1>
+    <p>AI 코딩 도구와 같이 고치면서 남긴 기록이에요. 뭐가 문제였고 어떻게 풀었는지, 숫자가 나빠진 것까지 적었어요. 「합치기 전」은 GitHub에 올려 두고 공개판에는 아직 넣지 않은 수정이에요.</p>
+  </header>
+  <ol class="log">
+    {%- for e in log %}
+    <li id="{{ e.id }}">
+      <p class="log__when"><time datetime="{{ e.date }}">{{ e.date|dot }}</time><span>{{ e.tag }}</span>{% if e.pending %}<em class="wait">합치기 전</em>{% endif %}</p>
+      <article>
+        <h2><a href="#{{ e.id }}">{{ e.title }}</a></h2>
+        {%- for p in e.body %}<p>{{ p|code }}</p>{% endfor %}
+        {%- if e.work or e.link %}
+        <p class="log__links">{% if e.work %}<a href="../work/{{ e.work }}/">작업 보기</a>{% endif %}{% if e.link %}<a href="{{ e.link }}" rel="noopener">고친 내용(GitHub)</a>{% endif %}</p>
+        {%- endif %}
+      </article>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+{% endblock %}

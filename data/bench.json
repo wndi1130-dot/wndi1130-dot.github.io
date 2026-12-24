@@ -1,0 +1,28 @@
+{
+  "pairs": [
+    { "label": "AI가 문서에서 읽은 글자", "work": "token-diet", "before": 21116, "after": 95, "unit": "자", "note": "문서에서 사실 3개를 찾을 때" },
+    { "label": "긴 글 채점 한 번", "work": "mcp-a2a", "before": 65381.1, "after": 770.0, "unit": "µs", "note": "파이썬 구현과 Rust 구현" },
+    { "label": "파일 102개 보내기", "work": "pocket-compute", "before": 496, "after": 113, "unit": "ms", "note": "USB 연결, 첫 전송" },
+    { "label": "공고 목록 받기", "work": "moa", "before": 8.2, "after": 1.98, "unit": "초", "note": "18곳을 차례로 받을 때와 함께 받을 때" },
+    { "label": "한글 문서 화면 검수", "work": "hancom-qa", "before": 1683.1, "after": 544.6, "unit": "초", "note": "같은 문서 묶음, PC 한 대" },
+    { "label": "상태 막대의 메모리", "work": "relay", "before": 175, "after": 104, "unit": "MB", "note": "Electron 판과 Rust 첫 판" },
+    { "label": "상태 막대의 CPU", "work": "relay", "before": 2.35, "after": 1.44, "unit": "%", "note": "한 코어 기준" }
+  ],
+  "tests": [
+    { "label": "귀제비퀀텀", "work": "gwijebi-quantum", "value": 5279, "note": "12월 24일 판" },
+    { "label": "폴리트리", "work": "politree", "value": 2469, "note": "서버, 수집기, 보안, 앱 합계" },
+    { "label": "항성헌장", "work": "star-charter", "value": 2156, "note": "12월 21일 판" },
+    { "label": "NIGHT RELAY", "work": "night-relay", "value": 220, "note": "본선 제출판" },
+    { "label": "Relay", "work": "relay", "value": 192, "note": "Rust 판" },
+    { "label": "RefClip", "work": "refclip", "value": 129, "note": "브라우저 확인 31항목 포함" }
+  ],
+  "langs": [
+    { "label": "GDScript", "bytes": 18996454 },
+    { "label": "Rust", "bytes": 16811779 },
+    { "label": "Python", "bytes": 14036096 },
+    { "label": "JavaScript", "bytes": 7549102 },
+    { "label": "TypeScript", "bytes": 5624010 },
+    { "label": "Lean", "bytes": 4618769 }
+  ],
+  "langs_note": "작업용과 시연용 깃허브의 저장소를 언어별 크기로 합쳤어요. 자동으로 만든 것이 많은 HTML과 CSS는 뺐어요. 가장 큰 GDScript는 모두 아포칼립스 열차에서 나왔어요."
+}

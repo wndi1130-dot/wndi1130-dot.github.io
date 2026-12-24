@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko" data-finish="black">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{% block title %}{{ site.name }} · {{ site.team }}{% endblock %}</title>
+<meta name="description" content="{% block desc %}{{ site.lead }}{% endblock %}">
+<meta name="robots" content="{% block robots %}index,follow,max-snippet:-1,max-image-preview:large{% endblock %}">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="canonical" href="{{ site.url }}{% block path %}{% endblock %}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ self.desc() }}">
+<meta property="og:url" content="{{ site.url }}{{ self.path() }}">
+<meta property="og:image" content="{{ site.url }}og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ up }}icon.svg" type="image/svg+xml">
+<link rel="describedby" type="text/markdown" href="{{ up }}llms.txt">
+<link rel="preload" href="{{ up }}fonts/pretendard.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ up }}css/main.css">
+<script src="{{ up }}js/finish.js"></script>
+<script type="module" src="{{ up }}js/{% block js %}page{% endblock %}.js"></script>
+{% if ld %}<script type="application/ld+json">{{ ld }}</script>
+{% endif %}{% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="bar">
+  <a class="bar__id" href="{{ up }}" aria-label="{{ site.team }} 첫 화면">
+    {{ emblem('swallow') }}{{ site.team }}
+  </a>
+  <nav class="bar__nav" aria-label="구역">
+    <a href="{{ up }}#plates">수상<small>{{ awards|length }}</small></a>
+    <a href="{{ up }}#index">작업<small>{{ others|length }}</small></a>
+    <a href="{{ up }}#bench">계측</a>
+    <a href="{{ up }}#log">일지<small>{{ log|length }}</small></a>
+    <a href="{{ up }}#out">연결</a>
+  </nav>
+  <div class="bar__ctl">
+    <button class="sw" type="button" data-move aria-pressed="true"><i></i><span>움직임</span></button>
+    <button class="sw" type="button" data-sound aria-pressed="false"><i></i><span>소리</span></button>
+    <fieldset class="finish">
+      <legend>마감</legend>
+      <label title="블랙"><input type="radio" name="finish" value="black" checked><i></i><span>블랙</span></label>
+      <label title="샴페인 골드"><input type="radio" name="finish" value="gold"><i></i><span>샴페인 골드</span></label>
+      <label title="펄 화이트"><input type="radio" name="finish" value="white"><i></i><span>펄 화이트</span></label>
+    </fieldset>
+  </div>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="foot">
+  <p>{{ site.name }} · {{ site.team }}. 자료 기준일 <time datetime="{{ site.updated }}">{{ site.updated }}</time></p>
+  <p>글꼴 Pretendard(SIL OFL 1.1). 수상작 그림은 이미지 생성 모델로 밑그림을 뽑고, 직접 짠 프로그램으로 도트를 다시 찍었어요. 이 사이트가 따로 모으는 방문 기록은 없어요.</p>
+</footer>
+</body>
+</html>

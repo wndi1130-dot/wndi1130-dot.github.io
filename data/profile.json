@@ -1,0 +1,22 @@
+{
+  "name": "안석환",
+  "name_en": "An Seokhwan",
+  "team": "귀제비",
+  "school": "전북대학교 경영학과 3학년",
+  "lead": "전북대 경영학과 3학년이에요. 전공은 개발이 아닌데, 필요한 게 있으면 일단 만들어서 써요.",
+  "about": [
+    "귀제비는 공모전에 나갈 때 쓰는 1인 팀 이름이에요. 처마 밑에 흙집을 한 알씩 붙여 짓는 제비에서 따왔어요.",
+    "같이 만들어 보고 싶은 게 있으면 아래 채널 어디로든 편하게 말 걸어 주세요."
+  ],
+  "url": "https://wndi1130-dot.github.io/",
+  "base_path": "/",
+  "updated": "2026-12-24",
+  "featured": ["shutout", "archos", "cinderline", "ansim-ieum", "noeulgol", "law-atlas"],
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/wndi1130-dot" },
+    { "label": "GitHub 시연용", "url": "https://github.com/rnlwpql0928-ui" },
+    { "label": "Threads", "url": "https://www.threads.com/@wndi1130" },
+    { "label": "네이버 블로그", "url": "https://blog.naver.com/anso0928" },
+    { "label": "X", "url": "https://x.com/rnlwpql1234" }
+  ]
+}

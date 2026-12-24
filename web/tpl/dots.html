@@ -1,0 +1,4 @@
+{#- 도트 장면 한 칸. 움직임 자료는 scene.js가 읽는다. -#}
+{% macro dots(w, now=false, up='') -%}
+<span class="dots"><img src="{{ up }}img/scene/{{ w.id }}.webp" width="{{ w.scene.set.w * 4 }}" height="{{ w.scene.set.h * 4 }}" alt="{{ w.scene.alt }}" loading="{{ 'eager' if now else 'lazy' }}" decoding="async" data-fx='{{ {'w': w.scene.set.w, 'h': w.scene.set.h, 'secs': w.scene.secs, 'fx': w.scene.fx}|tojson }}'></span>
+{%- endmacro %}

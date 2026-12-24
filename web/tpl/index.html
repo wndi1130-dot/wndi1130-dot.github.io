@@ -1,0 +1,263 @@
+{% extends "base.html" %}
+{% from "dots.html" import dots %}
+{% block title %}{{ site.name }}({{ site.team }}) 수상 {{ awards|length }}건, 본선 {{ finals|length }}건, 작업 {{ others|length }}건{% endblock %}
+{% block js %}home{% endblock %}
+{% block main %}
+
+<section class="face" id="tuner" aria-label="소개와 튜너">
+  <div class="face__stage" id="stage" aria-hidden="true">
+    <canvas class="face__dial" id="dial"></canvas>
+    <div class="face__grab" id="grab"></div>
+  </div>
+
+  <div class="face__name">
+    <h1>{{ site.name }}</h1>
+    <p class="lead">{{ site.lead }}</p>
+    <dl class="keys">
+      <div><dt>수상</dt><dd>{{ awards|length }}</dd></div>
+      <div><dt>본선·1차 통과</dt><dd>{{ finals|length }}</dd></div>
+      <div><dt>깃허브 기여</dt><dd>{{ cal.total|n }}</dd></div>
+      <div><dt>연 PR</dt><dd>{{ cal.pulls|n }}</dd></div>
+    </dl>
+  </div>
+
+  <div class="read" id="read">
+    <p class="read__freq" id="freq">{{ awards[0].date[5:]|replace("-", ".") }}</p>
+    <div class="read__body" aria-live="polite">
+      <div class="read__mark" id="r-mark"><img src="img/scene/{{ awards[0].id }}.webp" alt=""></div>
+      <p class="read__grade" id="r-grade">{{ awards[0].grade }}</p>
+      <h2 class="read__title" id="r-title">{{ awards[0].head }}</h2>
+      <p class="read__one" id="r-one">{{ awards[0].one }}</p>
+    </div>
+    <div class="read__ctl">
+      <a class="btn btn--main" id="r-link" href="work/{{ awards[0].id }}/">열어 보기</a>
+      <button type="button" class="key key--ic" id="prev" aria-label="이전 작업"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button>
+      <button type="button" class="key" id="scan" aria-pressed="false">자동 탐색</button>
+      <button type="button" class="key key--ic" id="next" aria-label="다음 작업"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button>
+    </div>
+  </div>
+
+  <div class="scale" id="scale" data-span="{{ cal.span - 1 }}" role="slider" tabindex="0" aria-label="날짜로 작업 찾기" aria-valuemin="0" aria-valuemax="{{ cal.stations|length - 1 }}" aria-valuenow="0" aria-valuetext="">
+    <div class="scale__light" aria-hidden="true"><i id="light"></i></div>
+    <svg class="scale__band" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="{{ cal.path }}"/></svg>
+    <div class="scale__marks" aria-hidden="true">
+      {%- for s in cal.stations %}<i class="{% if s.award %}is-award{% endif %}" data-id="{{ s.id }}" style="left:{{ s.x }}%"></i>{% endfor -%}
+    </div>
+    <div class="scale__months" aria-hidden="true">
+      {%- for m in cal.months %}<span style="left:{{ m.x }}%">{{ m.label }}월</span>{% endfor -%}
+    </div>
+    <div class="scale__needle" id="needle" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="sec plates" id="plates" aria-labelledby="h-plates">
+  <header class="sec__head">
+    <h2 id="h-plates">수상 {{ awards|length }}건</h2>
+    <p>2026년 9월 30일부터 12월 19일까지 받은 상이에요. 그림은 각 작업이 다루는 상황을 도트로 옮긴 거예요. 누르면 뭐가 문제였고 뭘 만들었는지 나와요.</p>
+  </header>
+  <ol class="cases">
+    {%- for w in awards %}
+    <li class="case{% if w.grade == '대상' %} case--top{% elif w.grade == '최우수상' %} case--first{% endif %}">
+      <a href="work/{{ w.id }}/" data-station data-id="{{ w.id }}" data-date="{{ w.date }}" data-title="{{ w.head }}" data-grade="{{ w.grade }}" data-one="{{ w.one }}" data-award="1">
+        {{ dots(w, loop.index < 4) }}
+        <span class="case__txt">
+          <strong class="case__grade">{{ w.grade }}</strong>
+          <b class="case__head">{{ w.head }}</b>
+          <span class="case__one">{{ w.one }}</span>
+          <span class="case__host">{{ w.contest }}{% if w.field %}<i>{{ w.field }}</i>{% endif %}</span>
+        </span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ol>
+
+  <div class="stage">
+    <h3>본선과 1차를 통과한 {{ finals|length }}건</h3>
+    <ul>
+      {%- for w in finals %}
+      <li><a href="work/{{ w.id }}/" data-station data-id="{{ w.id }}" data-date="{{ w.date }}" data-title="{{ w.title }}" data-grade="{{ w.grade }}" data-one="{{ w.one }}">
+        <span class="stage__mark">{{ emblem(w.emblem) }}</span>
+        <span class="stage__txt"><b>{{ w.title }}</b><small>{{ w.contest }}</small></span>
+        <span class="stage__grade">{{ w.grade }}{% if w.field %}<small>{{ w.field }}</small>{% endif %}</span>
+      </a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+
+  <figure class="matrix" id="matrix">
+    <figcaption>
+      <h3>대회 {{ entries.total }}곳에 나갔어요</h3>
+      <p>점 하나가 대회 한 곳이에요. 떨어진 곳도 다 셌어요.</p>
+      <ul class="legend">
+        <li class="k-award"><i></i>수상<b>{{ entries.award }}</b></li>
+        <li class="k-stage"><i></i>본선·1차 통과<b>{{ entries.stage }}</b></li>
+        <li class="k-wait"><i></i>결과 대기·미확인<b>{{ entries.waiting }}</b></li>
+        <li class="k-closed"><i></i>미선정·탈락 추정<b>{{ entries.closed }}</b></li>
+      </ul>
+    </figcaption>
+    <div class="matrix__dots" role="img" aria-label="대회 {{ entries.total }}곳: 수상 {{ entries.award }}, 본선·1차 통과 {{ entries.stage }}, 결과 대기·미확인 {{ entries.waiting }}, 미선정·탈락 추정 {{ entries.closed }}">
+      {%- for i in range(entries.award) %}<i class="d-award"></i>{% endfor -%}
+      {%- for i in range(entries.stage) %}<i class="d-stage"></i>{% endfor -%}
+      {%- for i in range(entries.waiting) %}<i class="d-wait"></i>{% endfor -%}
+      {%- for i in range(entries.closed) %}<i class="d-closed"></i>{% endfor -%}
+    </div>
+  </figure>
+</section>
+
+<section class="sec index" id="index" aria-labelledby="h-index">
+  <header class="sec__head">
+    <h2 id="h-index">작업 {{ others|length }}건</h2>
+    <p>공개한 도구와 시연, 혼자 쓰는 프로그램, 만들다 멈춘 게임까지 적었어요. 비공개 작업은 설명만 있어요.</p>
+  </header>
+  <ul class="show">
+    {%- for w in featured %}
+    <li><a href="work/{{ w.id }}/">
+      <span class="show__pic">
+        {%- if w.video %}<video src="img/{{ w.id }}/{{ w.video }}" poster="img/{{ w.id }}/{{ w.images[0].set.sm }}" muted loop playsinline preload="none" aria-label="{{ w.images[0].alt }}"></video>
+        {%- else %}<img src="img/{{ w.id }}/{{ w.images[0].set.lg }}" srcset="img/{{ w.id }}/{{ w.images[0].set.sm }} 840w, img/{{ w.id }}/{{ w.images[0].set.lg }} {{ w.images[0].set.w }}w" sizes="(max-width:760px) 92vw, 56vw" alt="{{ w.images[0].alt }}" loading="lazy">{% endif -%}
+      </span>
+      <span class="show__txt"><b>{{ w.title }}</b><span>{{ w.one }}</span></span>
+    </a></li>
+    {%- endfor %}
+  </ul>
+
+  <h3 class="index__all">전체 목록</h3>
+  <div class="chips" role="group" aria-label="종류로 거르기" id="chips">
+    <button type="button" aria-pressed="true" data-k="all">전체</button>
+    <button type="button" aria-pressed="false" data-k="platform">플랫폼</button>
+    <button type="button" aria-pressed="false" data-k="tool">도구</button>
+    <button type="button" aria-pressed="false" data-k="data">데이터·법령</button>
+    <button type="button" aria-pressed="false" data-k="game">게임·3D</button>
+    <button type="button" aria-pressed="false" data-k="film">영상</button>
+    <button type="button" aria-pressed="false" data-k="research">실험</button>
+  </div>
+  <ol class="rows" id="rows">
+    {%- for w in others %}
+    <li data-kind="{{ 'platform' if w.kind == 'grant' else w.kind }}">
+      <a href="work/{{ w.id }}/" data-station data-id="{{ w.id }}" data-date="{{ w.date }}" data-title="{{ w.title }}" data-grade="{{ w.state }}" data-one="{{ w.one }}"{% if w.images %} data-shot="img/{{ w.id }}/{{ w.images[0].set.sm }}" data-ratio="{{ w.images[0].set.w / w.images[0].set.h }}"{% endif %}>
+        <span class="rows__mark">{{ emblem(w.emblem) }}</span>
+        <span class="rows__title"><b>{{ w.title }}</b><small>{{ w.en }}</small></span>
+        <span class="rows__one">{{ w.one }}</span>
+        <span class="rows__state">{{ w.state }}</span>
+        <time class="rows__date" datetime="{{ w.date }}">{{ w.date|dot }}</time>
+      </a>
+    </li>
+    {%- endfor %}
+  </ol>
+  <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
+</section>
+
+<section class="sec bench" id="bench" aria-labelledby="h-bench">
+  <header class="sec__head">
+    <h2 id="h-bench">계측</h2>
+    <p>만든 뒤에 잰 값이에요. 숫자는 각 저장소의 시험 기록과 깃허브 집계에서 옮겼어요. 공개 저장소가 있는 작업은 그 안에 시험 기록이 있어요.</p>
+  </header>
+
+  <div class="rack">
+    <figure class="unit unit--wide" id="led">
+      <figcaption><h3>하루 기여</h3><p>{{ cal.from }}부터 {{ site.updated }}까지 작업용과 시연용 깃허브를 합쳐 {{ cal.total|n }}건. 가장 많은 날은 {{ cal.peak_date|dot }}, {{ cal.peak|n }}건이에요.</p>
+        <button type="button" class="key" id="play" aria-pressed="false">소리로 듣기</button></figcaption>
+      <div class="led" role="img" aria-label="주별 하루 기여 수. 합계 {{ cal.total|n }}건, 활동한 날 {{ cal.active }}일">
+        {%- for wk in cal.weeks %}
+        <div class="led__col" data-sum="{{ wk.sum }}">
+          {%- for c in wk.cells %}{% if c %}<i data-l="{{ c.level }}" data-d="{{ c.date }}" data-n="{{ c.count }}"></i>{% else %}<i class="void"></i>{% endif %}{% endfor -%}
+          <span>{% if wk.month %}{{ wk.month }}월{% endif %}</span>
+        </div>
+        {%- endfor %}
+      </div>
+      <details class="led__list"><summary>주마다 더한 숫자로 보기</summary>
+        <ol>
+          {%- for wk in cal.weeks %}{% set days = wk.cells|select|list %}<li><time datetime="{{ days[0].date }}">{{ days[0].date|dot }}</time>부터 {{ wk.sum|n }}건</li>{% endfor -%}
+        </ol>
+      </details>
+      <p class="tip" id="led-tip" hidden></p>
+    </figure>
+
+    <figure class="unit" id="meters">
+      <figcaption><h3>비율</h3><p>나간 대회 중 상을 받은 비율과, 깃허브에 무언가 올린 날의 비율이에요.</p></figcaption>
+      <div class="vu">
+        <div class="vu__m" data-v="{{ entries.award / entries.total }}"><svg viewBox="0 0 200 120" aria-hidden="true"></svg><p><b>{{ (entries.award / entries.total * 100)|round(1) }}%</b> 대회 {{ entries.total }}곳 중 수상 {{ entries.award }}건</p></div>
+        <div class="vu__m" data-v="{{ cal.active / cal.elapsed }}"><svg viewBox="0 0 200 120" aria-hidden="true"></svg><p><b>{{ (cal.active / cal.elapsed * 100)|round(1) }}%</b> {{ cal.elapsed }}일 중 깃허브에 올린 날 {{ cal.active }}일</p></div>
+      </div>
+    </figure>
+
+    <figure class="unit" id="langs">
+      <figcaption><h3>코드 구성</h3><p>{{ bench.langs_note }}</p></figcaption>
+      {%- set sum = bench.langs|sum(attribute='bytes') %}
+      <div class="tape" role="img" aria-label="언어별 코드 비중">
+        {%- for l in bench.langs %}<i class="c-{{ loop.index }}" style="flex-grow:{{ l.bytes }}"></i>{% endfor -%}
+      </div>
+      <ul class="legend legend--tape">
+        {%- for l in bench.langs %}<li><i class="c-{{ loop.index }}"></i>{{ l.label }}<b>{{ (l.bytes / sum * 100)|round(1) }}%</b></li>{% endfor -%}
+      </ul>
+    </figure>
+
+    <figure class="unit unit--wide" id="pairs">
+      <figcaption><h3>고치기 전과 후</h3><p>고치기 전을 100으로 놓았을 때 남은 양이에요. 짧을수록 많이 줄었어요.</p></figcaption>
+      <ul class="pairs">
+        {%- for p in bench.pairs %}
+        <li style="--v:{{ p.after / p.before }}">
+          <a href="work/{{ p.work }}/"><b>{{ p.label }}</b><small>{{ p.note }}</small></a>
+          <div class="pairs__bar"><i></i></div>
+          <p><s>{{ p.before|num }}</s> → <b>{{ p.after|num }}</b>{{ p.unit }}</p>
+        </li>
+        {%- endfor %}
+      </ul>
+    </figure>
+
+    <figure class="unit unit--wide" id="tests">
+      <figcaption><h3>통과한 자동 시험</h3><p>작업별 시험 개수예요. 많다고 좋은 프로그램이라는 뜻은 아니고, 고칠 때 무엇이 깨지는지 알려고 둔 장치예요.</p></figcaption>
+      {%- set top = bench.tests|map(attribute='value')|max %}
+      <ul class="bars">
+        {%- for b in bench.tests %}
+        <li style="--v:{{ b.value / top }}"><a href="work/{{ b.work }}/">{{ b.label }}</a><div class="bars__bar"><i></i></div><b>{{ b.value|n }}</b><small>{{ b.note }}</small></li>
+        {%- endfor %}
+      </ul>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="log" aria-labelledby="h-log">
+  <header class="sec__head">
+    <h2 id="h-log">개발일지</h2>
+    <p>뭘 고쳤고 왜 고쳤는지 적어 둔 기록이에요. 숫자가 나빠진 것도 그대로 적어요.</p>
+  </header>
+  <ol class="notes">
+    {%- for e in log[:4] %}
+    <li><a href="log/#{{ e.id }}">
+      <span class="notes__when"><time datetime="{{ e.date }}">{{ e.date|dot }}</time>{{ e.tag }}{% if e.pending %}<em class="wait">합치기 전</em>{% endif %}</span>
+      <b>{{ e.title }}</b>
+      <span class="notes__one">{{ e.body[0]|code }}</span>
+    </a></li>
+    {%- endfor %}
+  </ol>
+  <p class="notes__all"><a class="btn" href="log/">일지 {{ log|length }}편 모두 보기</a></p>
+</section>
+
+<section class="sec folded" id="folded" aria-labelledby="h-folded">
+  <header class="sec__head">
+    <h2 id="h-folded">재 보고 접은 것</h2>
+    <p>만든 걸 끝까지 끌고 가지는 않아요. 재 봤더니 안 쓰이거나 해가 되는 건 껐어요.</p>
+  </header>
+  <ol class="faults">
+    {%- for f in folded %}
+    <li><h3>{{ f.title }}</h3><p>{{ f.measured }}</p><p>{{ f.decided }}</p></li>
+    {%- endfor %}
+  </ol>
+</section>
+
+<section class="sec out" id="out" aria-labelledby="h-out">
+  <header class="sec__head">
+    <h2 id="h-out">연결</h2>
+    {%- for p in site.about %}<p>{{ p }}</p>{% endfor %}
+  </header>
+  <div class="jacks" id="jacks">
+    <svg class="jacks__cable" aria-hidden="true"><path/><circle r="9"/></svg>
+    <ul>
+      {%- for l in site.links %}
+      <li><a href="{{ l.url }}" rel="me noopener"><i></i><b>{{ l.label }}</b><small>{{ l.url|replace('https://', '') }}</small></a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}
