@@ -79,6 +79,6 @@ node tools/fonts.mjs <PretendardVariable.woff2>
 
 ## 권리
 
-코드는 자유롭게 참고해도 됨. 글, 그림, 작품 표식은 따로 물어봐 주면 좋겠음. 라이선스 파일은 아직 따로 두지 않았음. 글꼴 Pretendard는 SIL OFL 1.1을 따르고, 허락서는 [`web/fonts/Pretendard-OFL.txt`](web/fonts/Pretendard-OFL.txt)에 있음.
+코드는 [MIT 라이선스](LICENSE)를 따름. 글, 그림, 작품 표식은 따로 물어봐 주면 좋겠음. 글꼴 Pretendard는 SIL OFL 1.1을 따르고, 허락서는 [`web/fonts/Pretendard-OFL.txt`](web/fonts/Pretendard-OFL.txt)에 있음.
 
 <sub>[귀제비](https://wndi1130-dot.github.io/)가 만들었음</sub>
