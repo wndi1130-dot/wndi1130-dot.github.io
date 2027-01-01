@@ -79,6 +79,6 @@ node tools/fonts.mjs <PretendardVariable.woff2>
 
 ## Rights
 
-Feel free to read and learn from the code. Please ask before reusing the text, images or work emblems. There's no separate license file yet. The Pretendard font is under the SIL OFL 1.1, and its license is in [`web/fonts/Pretendard-OFL.txt`](web/fonts/Pretendard-OFL.txt).
+The code is under the [MIT License](LICENSE). Please ask before reusing the text, images or work emblems. The Pretendard font is under the SIL OFL 1.1, and its license is in [`web/fonts/Pretendard-OFL.txt`](web/fonts/Pretendard-OFL.txt).
 
 <sub>Made by [Gwijebi](https://wndi1130-dot.github.io/).</sub>
